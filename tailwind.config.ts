@@ -57,6 +57,11 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        brand: {
+          gold: "hsl(var(--brand-gold))",
+          navy: "hsl(var(--brand-navy))",
+          cream: "hsl(var(--brand-cream))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
