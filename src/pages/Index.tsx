@@ -279,7 +279,7 @@
    };
  
    return (
-     <div className="min-h-screen bg-background text-foreground">
+     <div className="min-h-screen bg-background text-foreground" role="main">
        {/* Header */}
        <header className="fixed top-0 left-0 w-full z-50 transition-colors duration-300" style={{ backgroundColor: isMenuOpen ? "#FCF9F0" : "transparent" }}>
          <nav className="max-w-6xl mx-auto px-6 py-6 flex justify-between items-center">
@@ -354,52 +354,59 @@
        </header>
  
        {/* Hero Section */}
-       <section id="home" className="relative pt-32 pb-16 bg-gradient-to-br from-[#051C3E] via-[#08244A] to-[#0A2B5A] text-white overflow-hidden">
-         <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" />
-         <div className="relative z-10 max-w-6xl mx-auto px-6 flex flex-col items-center justify-center text-center min-h-[80vh] gap-6">
-           <img
-             src="https://i.postimg.cc/P5BcVNmX/6df9d9b1-c377-43f2-8f8d-bc7b5a02f799-Photoroom.png"
-             alt="Chill AI Logo"
-             className="h-72 animate-float shadow-2xl max-w-[90%] hover:scale-110 transition-transform duration-500"
-             style={{
-               filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.2))",
-             }}
-           />
-           <h1 className="text-4xl md:text-5xl font-bold leading-tight" style={{ textShadow: "0 4px 8px rgba(0,0,0,0.3)" }}>
-             {t.hero_title}
-           </h1>
-           <p className="text-xl text-gray-300 max-w-2xl opacity-90">
-             {t.hero_desc}
-           </p>
-           <button
-             onClick={() => setIsContactSectionOpen(true)}
-             className="relative px-10 py-4 bg-brand-gold text-brand-navy rounded-lg font-bold shadow-lg shadow-brand-gold/40 hover:shadow-xl hover:shadow-brand-gold/60 transition-all overflow-hidden group"
-           >
-             <div className="text-sm tracking-wide mb-1 animate-pulse">
-               🚂 {language === "es" ? "¡COGE EL TREN DE LA IA!" : language === "en" ? "GET ON THE AI TRAIN!" : language === "fr" ? "MONTÉ SUR LE TRAIN DE L'IA!" : "ENTRE NO TREM DA IA!"}
-             </div>
-             <div className="text-lg">{t.btn_contact}</div>
-             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-           </button>
-           <a
-             href="#services"
-             className="inline-block px-8 py-3 border-2 border-brand-gold text-brand-gold rounded-lg font-semibold hover:bg-brand-gold hover:text-brand-navy hover:scale-105 active:scale-95 transition-all duration-300"
-           >
-             {t.btn_services}
-           </a>
-         </div>
-         <style>
-           {`
-             @keyframes float {
-               0%, 100% { transform: translateY(0px); }
-               50% { transform: translateY(-10px); }
-             }
-             .animate-float {
-               animation: float 3s ease-in-out infinite;
-             }
-           `}
-         </style>
-       </section>
+        <section id="home" className="relative pt-32 pb-16 bg-gradient-to-br from-[#051C3E] via-[#08244A] to-[#0A2B5A] text-white overflow-hidden">
+          <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" aria-hidden="true" />
+          <div className="relative z-10 max-w-6xl mx-auto px-6 flex flex-col items-center justify-center text-center min-h-[80vh] gap-6">
+            <img
+              src="https://i.postimg.cc/P5BcVNmX/6df9d9b1-c377-43f2-8f8d-bc7b5a02f799-Photoroom.png"
+              alt="Chill AI - Agencia de automatización con inteligencia artificial para empresas"
+              className="h-72 animate-float shadow-2xl max-w-[90%] hover:scale-110 transition-transform duration-500"
+              loading="lazy"
+              width="400"
+              height="288"
+              style={{
+                filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.2))",
+              }}
+            />
+            <h1 className="text-4xl md:text-5xl font-bold leading-tight" style={{ textShadow: "0 4px 8px rgba(0,0,0,0.3)" }}>
+              {language === "es" && "Automatiza tu Negocio con Chatbots y Agentes de IA"}
+              {language === "en" && "Automate Your Business with AI Chatbots and Agents"}
+              {language === "fr" && "Automatisez Votre Entreprise avec des Chatbots et Agents IA"}
+              {language === "pt" && "Automatize Seu Negócio com Chatbots e Agentes de IA"}
+            </h1>
+            <p className="text-xl text-gray-300 max-w-2xl opacity-90">
+              {t.hero_desc}
+            </p>
+            <button
+              onClick={() => setIsContactSectionOpen(true)}
+              aria-label={language === "es" ? "Solicita tu consulta gratuita de automatización con IA" : language === "en" ? "Request your free AI automation consultation" : language === "fr" ? "Demandez votre consultation gratuite en automatisation IA" : "Solicite sua consulta gratuita de automação com IA"}
+              className="relative px-10 py-4 bg-brand-gold text-brand-navy rounded-lg font-bold shadow-lg shadow-brand-gold/40 hover:shadow-xl hover:shadow-brand-gold/60 transition-all overflow-hidden group"
+            >
+              <div className="text-sm tracking-wide mb-1 animate-pulse">
+                🚂 {language === "es" ? "¡COGE EL TREN DE LA IA!" : language === "en" ? "GET ON THE AI TRAIN!" : language === "fr" ? "MONTÉ SUR LE TRAIN DE L'IA!" : "ENTRE NO TREM DA IA!"}
+              </div>
+              <div className="text-lg">{t.btn_contact}</div>
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+            </button>
+            <a
+              href="#services"
+              className="inline-block px-8 py-3 border-2 border-brand-gold text-brand-gold rounded-lg font-semibold hover:bg-brand-gold hover:text-brand-navy hover:scale-105 active:scale-95 transition-all duration-300"
+            >
+              {t.btn_services}
+            </a>
+          </div>
+          <style>
+            {`
+              @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+              }
+              .animate-float {
+                animation: float 3s ease-in-out infinite;
+              }
+            `}
+          </style>
+        </section>
  
        {/* Animated phrase */}
        <section className="py-10 bg-background text-center">
@@ -497,12 +504,13 @@
            </div>
  
            <div className="text-center mt-12">
-             <button
-               onClick={() => setIsContactSectionOpen(true)}
-               className="group relative px-8 py-4 bg-brand-navy text-white rounded-xl font-semibold shadow-lg hover:shadow-2xl hover:shadow-brand-navy/40 hover:scale-105 active:scale-95 transition-all duration-300 overflow-hidden"
-             >
-               <span className="relative z-10">{language === "es" ? "Solicita tu consulta gratuita" : language === "en" ? "Request your free consultation" : language === "fr" ? "Demandez votre consultation gratuite" : "Solicite sua consulta gratuita"}</span>
-               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+              <button
+                onClick={() => setIsContactSectionOpen(true)}
+                aria-label={language === "es" ? "Solicita tu consulta gratuita sobre chatbots e IA" : "Request your free consultation about chatbots and AI"}
+                className="group relative px-8 py-4 bg-brand-navy text-white rounded-xl font-semibold shadow-lg hover:shadow-2xl hover:shadow-brand-navy/40 hover:scale-105 active:scale-95 transition-all duration-300 overflow-hidden"
+              >
+                <span className="relative z-10">{language === "es" ? "Solicita tu consulta gratuita" : language === "en" ? "Request your free consultation" : language === "fr" ? "Demandez votre consultation gratuite" : "Solicite sua consulta gratuita"}</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
              </button>
            </div>
          </div>
@@ -561,12 +569,13 @@
            <h2 className="text-4xl font-bold text-brand-navy mb-8 hover:scale-105 transition-transform duration-300 cursor-default">
              {t.contact_title}
            </h2>
-           <button
-             onClick={() => setIsContactSectionOpen(true)}
-             className="group relative px-8 py-4 bg-brand-navy text-white border-2 border-brand-gold rounded-xl font-semibold text-xl shadow-lg hover:shadow-2xl hover:shadow-brand-gold/40 hover:scale-105 active:scale-95 transition-all duration-300 overflow-hidden"
-           >
-             <span className="relative z-10">{language === "es" ? "Obtén tu primera consulta gratuita" : language === "en" ? "Get your free consultation" : language === "fr" ? "Obtenez votre consultation gratuite" : "Obtenha sua consulta gratuita"}</span>
-             <div className="absolute inset-0 bg-gradient-to-r from-brand-gold/0 via-brand-gold/20 to-brand-gold/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+            <button
+              onClick={() => setIsContactSectionOpen(true)}
+              aria-label={language === "es" ? "Obtén tu primera consulta gratuita de automatización con IA" : "Get your free AI automation consultation"}
+              className="group relative px-8 py-4 bg-brand-navy text-white border-2 border-brand-gold rounded-xl font-semibold text-xl shadow-lg hover:shadow-2xl hover:shadow-brand-gold/40 hover:scale-105 active:scale-95 transition-all duration-300 overflow-hidden"
+            >
+              <span className="relative z-10">{language === "es" ? "Obtén tu primera consulta gratuita" : language === "en" ? "Get your free consultation" : language === "fr" ? "Obtenez votre consultation gratuite" : "Obtenha sua consulta gratuita"}</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-brand-gold/0 via-brand-gold/20 to-brand-gold/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
            </button>
          </div>
        </section>
