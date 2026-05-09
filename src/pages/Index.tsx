@@ -233,7 +233,9 @@ const Index = () => {
             src="https://i.postimg.cc/P5BcVNmX/6df9d9b1-c377-43f2-8f8d-bc7b5a02f799-Photoroom.png"
             alt="Chill AI - Agencia de automatización con inteligencia artificial para empresas"
             className="h-72 animate-float shadow-2xl max-w-[90%] hover:scale-110 transition-transform duration-500"
-            loading="lazy"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             width="400"
             height="288"
             style={{ filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.2))" }}
