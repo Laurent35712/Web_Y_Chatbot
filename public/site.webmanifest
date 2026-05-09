@@ -1,0 +1,18 @@
+{
+  "name": "Chill AI - Automatización con IA",
+  "short_name": "Chill AI",
+  "description": "Agencia de automatización IA. Chatbots para WhatsApp, Instagram y Web, y agentes de voz 24/7.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FCF9F0",
+  "theme_color": "#051C3E",
+  "lang": "es-ES",
+  "icons": [
+    {
+      "src": "/favicon.jpg",
+      "sizes": "192x192 512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
