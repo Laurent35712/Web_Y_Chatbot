@@ -2,7 +2,7 @@ const Footer = () => {
   return (
     <footer className="bg-[#051C3E] text-white py-8 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-6">
           <div>
             <h3 className="font-semibold mb-3">Chill AI</h3>
             <p className="text-sm opacity-80">
@@ -11,8 +11,20 @@ const Footer = () => {
           </div>
 
           <div>
+            <h3 className="font-semibold mb-3">Navegación</h3>
+            <nav aria-label="Enlaces de navegación del pie de página" className="space-y-2 text-sm">
+              <a href="#home" className="block hover:text-[#FFD700] hover:translate-x-1 transition-all duration-200">Inicio</a>
+              <a href="#services" className="block hover:text-[#FFD700] hover:translate-x-1 transition-all duration-200">Servicios</a>
+              <a href="#faq" className="block hover:text-[#FFD700] hover:translate-x-1 transition-all duration-200">Preguntas frecuentes</a>
+              <a href="#contact" className="block hover:text-[#FFD700] hover:translate-x-1 transition-all duration-200">Contacto</a>
+            </nav>
+          </div>
+
+          <div>
             <h3 className="font-semibold mb-3">Contacto</h3>
-            <p className="text-sm opacity-80">chillaidigital@gmail.com</p>
+            <p className="text-sm opacity-80">
+              <a href="mailto:chillaidigital@gmail.com" className="hover:text-[#FFD700] transition-colors">chillaidigital@gmail.com</a>
+            </p>
           </div>
 
           <div>
