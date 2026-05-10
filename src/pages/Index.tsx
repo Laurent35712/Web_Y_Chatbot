@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Menu, MessageCircle, Phone, Rocket } from "lucide-react";
+import { Link } from "react-router-dom";
 import translations from "@/lib/translations";
 import ContactPopup from "@/components/ContactPopup";
 import FloatingChatButton from "@/components/FloatingChatButton";
@@ -244,6 +245,11 @@ const Index = () => {
             Automatiza tu Negocio con Chatbots y Agentes de IA
           </h1>
           <p className="text-xl text-gray-300 max-w-2xl opacity-90">{t.hero_desc}</p>
+          <p className="text-base text-gray-200/90 max-w-3xl mx-auto leading-relaxed">
+            Implementamos <strong className="text-brand-gold">chatbots de IA para WhatsApp, Instagram y Web</strong> y
+            <strong className="text-brand-gold"> agentes de voz superrealistas</strong> que atienden a tus clientes 24/7,
+            califican leads y reservan citas automáticamente. Automatización con IA llave en mano para pymes en español.
+          </p>
           <button
             onClick={() => setIsContactSectionOpen(true)}
             aria-label="Solicita tu consulta gratuita de automatización con IA"
@@ -292,6 +298,11 @@ const Index = () => {
                 </div>
                 <h3 className="text-2xl font-bold text-brand-gold mb-4 text-center group-hover:brightness-110 transition-all duration-300">Chill Chat</h3>
                 <p className="text-white text-center leading-relaxed">{t.chat_ai_desc}</p>
+                <div className="text-center mt-4">
+                  <Link to="/chatbot-whatsapp" className="text-brand-gold text-sm font-semibold underline-offset-4 hover:underline">
+                    Ver chatbot WhatsApp →
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -305,6 +316,11 @@ const Index = () => {
                 </div>
                 <h3 className="text-2xl font-bold text-brand-gold mb-4 text-center group-hover:brightness-110 transition-all duration-300">Chill Call</h3>
                 <p className="text-white text-center leading-relaxed">{t.assist_ai_desc}</p>
+                <div className="text-center mt-4">
+                  <Link to="/agente-voz-ia" className="text-brand-gold text-sm font-semibold underline-offset-4 hover:underline">
+                    Ver agente de voz IA →
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -322,6 +338,11 @@ const Index = () => {
                   {t.pack_complete_desc.split('Máxima eficiencia, mínimo esfuerzo.')[0]}
                   <span className="font-bold">Máxima eficiencia, mínimo esfuerzo.</span>
                 </p>
+                <div className="text-center mt-4">
+                  <Link to="/automatizacion-ia-pymes" className="text-brand-navy text-sm font-bold underline-offset-4 hover:underline">
+                    Ver automatización para pymes →
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
