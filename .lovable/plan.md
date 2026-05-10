@@ -1,66 +1,117 @@
-## Mejoras de SEO propuestas para Chill AI
+## Mejoras SEO avanzadas para posicionar a Chill AI orgánicamente
 
-Tras revisar `index.html`, `robots.txt`, `Index.tsx` y componentes, ya tienes una base sólida (title, meta description, Open Graph, Twitter Card, JSON-LD de ProfessionalService y FAQPage, lang="es", canonical). Estas son las mejoras pendientes, ordenadas por impacto:
+Ya tenemos cubierto lo técnico (sitemap, robots, JSON-LD, preconnect, hreflang, manifest). Lo que falta para subir en Google es **contenido, autoridad y experiencia de usuario**. Estas son las palancas con mayor impacto, ordenadas por ROI.
 
-### 1. Indexación y descubrimiento
-- **Crear `public/sitemap.xml`** con la home y las páginas legales (`/privacidad.html`, `/aviso-legal.html`, `/cookies.html`).
-- **Mejorar `public/robots.txt`** añadiendo la línea `Sitemap: https://www.chillai.digital/sitemap.xml` y consolidando reglas (un solo bloque `User-agent: *`).
-- **Añadir `public/site.webmanifest`** + iconos (`apple-touch-icon`, favicons 192/512) para PWA básica y mejor presentación en móvil.
+---
 
-### 2. Metadatos adicionales en `<head>`
-- `<meta name="robots" content="index, follow, max-image-preview:large">` para permitir miniaturas grandes en Google Discover.
-- `<meta name="theme-color" content="#051C3E">` (color de marca).
-- `<meta name="geo.region">` y `keywords` semánticas (uso moderado).
-- `hreflang="es"` self-referencing y `og:locale:alternate` si en el futuro hay otros idiomas.
+### 1. Contenido: blog / recursos (impacto alto, lo más importante)
 
-### 3. Datos estructurados extra (JSON-LD)
-- **Organization** con `sameAs` (LinkedIn, Instagram, etc.) y `contactPoint` (email, idiomas).
-- **WebSite** con `potentialAction` SearchAction (si aplica) y `inLanguage`.
-- **BreadcrumbList** para la home.
-- **Service** individual por cada producto (Chill Chat, Chill Call, Pack) con `provider`, `areaServed`, `offers`.
-- **AggregateRating / Review** si tienes testimonios reales (requiere datos verídicos).
+Google posiciona páginas con contenido útil y específico. Hoy la web es solo una landing — eso limita mucho el tráfico orgánico.
 
-### 4. Contenido y semántica HTML (`Index.tsx`)
-- Verificar **un único `<h1>`** y jerarquía correcta `<h2>` → `<h3>` por sección (Servicios, FAQ, Contacto).
-- Convertir secciones en `<section aria-labelledby="...">` con `id` para anclas internas.
-- Añadir **FAQ visible** que coincida 1:1 con el JSON-LD FAQPage (Google penaliza FAQs que no aparecen en pantalla).
-- Texto enriquecido con palabras clave long-tail: "chatbot WhatsApp pymes", "agente de voz IA español", "automatización atención al cliente 24/7".
+- Crear sección `/blog` con artículos long-tail, por ejemplo:
+  - "Cómo automatizar WhatsApp Business con IA en 2026"
+  - "Chatbot vs agente de IA: diferencias reales"
+  - "Cuánto cuesta un agente de voz IA para una pyme"
+  - "Casos de uso de IA en atención al cliente (clínicas, restaurantes, ecommerce)"
+- Cada artículo: 800-1500 palabras, H1 único, H2/H3 con keywords, imágenes con alt, JSON-LD `Article` + `BreadcrumbList`, enlace interno a servicios.
+- Añadir esas URLs al sitemap.
 
-### 5. Imágenes y rendimiento (Core Web Vitals)
-- Auditar todas las `<img>`: `alt` descriptivo con keyword, `width`/`height` explícitos para evitar CLS, `loading="lazy"` excepto la imagen LCP, `decoding="async"`.
-- Servir imágenes desde dominios optimizados o convertir el logo de `i.postimg.cc` a un asset local en WebP/AVIF.
-- **Preload del LCP** (logo o imagen hero): `<link rel="preload" as="image" href="...">`.
-- **Preconnect** a dominios externos: `googletagmanager.com`, `i.postimg.cc`, webhook n8n.
-- Cargar GTM/GA con `defer` o tras interacción para mejorar TBT.
+### 2. Páginas dedicadas por servicio (landing por keyword)
 
-### 6. Accesibilidad (impacto SEO indirecto)
-- `aria-label` en todos los CTA y botones flotantes (chat, contacto).
-- Contraste AA en textos sobre `#051C3E` y acentos `#FFD700`.
-- `<a>` legales con texto descriptivo (ya OK) y `rel="noopener"` (ya OK).
+En lugar de una sola home, crear rutas indexables:
 
-### 7. Footer / enlaces internos
-- Añadir enlaces internos a anclas (`#servicios`, `#faq`, `#contacto`) en el footer para reforzar arquitectura.
-- Microdato `Organization` también dentro del footer (opcional con `itemscope`).
+- `/chatbot-whatsapp`
+- `/agente-voz-ia`
+- `/automatizacion-ia-pymes`
+- `/chatbot-instagram`
 
-### 8. Verificación y monitorización (acción del usuario)
-- Dar de alta el sitio en **Google Search Console** y **Bing Webmaster** (subir sitemap).
-- Añadir `<meta name="google-site-verification" content="...">` cuando tengas el código.
+Cada una con su `<title>`, meta description, H1, contenido único, FAQ propio y JSON-LD `Service`. Esto multiplica las puertas de entrada desde Google.
+
+### 3. Páginas por sector / caso de uso
+
+- `/ia-para-clinicas`, `/ia-para-restaurantes`, `/ia-para-ecommerce`, `/ia-para-inmobiliarias`.
+- Mismo patrón: contenido único + testimonio + CTA.
+
+### 4. Autoridad (backlinks y señales externas)
+
+Acción del usuario, no código:
+
+- Alta en directorios: Google Business Profile, Bing Places, Clutch, Sortlist, GoodFirms, directorios de agencias IA en español.
+- Perfiles sociales con enlace a la web (LinkedIn empresa, Instagram, X, YouTube) → añadirlos a `sameAs` del JSON-LD `Organization`.
+- Guest posts en blogs de marketing/IA en español.
+- Aparecer en podcasts o newsletters del sector.
+
+### 5. Search Console + Analytics (medición)
+
+- Verificar dominio en **Google Search Console** y enviar `sitemap.xml`.
+- Verificar en **Bing Webmaster Tools**.
+- Configurar eventos en GA4 (envío de formulario, apertura del chat) para medir conversiones.
+- Añadir `<meta name="google-site-verification">` cuando tengas el código.
+
+### 6. Reseñas reales (rich snippets con estrellas)
+
+- Recoger 5-10 testimonios reales de clientes con nombre y empresa.
+- Añadir JSON-LD `AggregateRating` + `Review` solo con datos verídicos (Google penaliza inventados).
+- Mostrar las reseñas también visibles en la web.
+
+### 7. Rendimiento y Core Web Vitals (ranking factor)
+
+- Convertir el logo de `i.postimg.cc` a asset local en **WebP/AVIF** y servirlo desde el propio dominio (más rápido y evita dependencia externa).
+- Auditar todas las `<img>` para añadir `width`/`height` explícitos (evita CLS).
+- Cargar Google Tag Manager con `defer` o tras consentimiento de cookies (mejora TBT/FID).
+- Generar favicons reales en 192px y 512px PNG (hoy el manifest apunta a `favicon.jpg`).
+- Tras los cambios, medir con **PageSpeed Insights** y apuntar a 90+ en mobile.
+
+### 8. Optimización on-page de la home
+
+- Revisar densidad de keywords en H2/H3 ("chatbot WhatsApp pymes", "agente voz IA español 24/7", "automatización atención cliente IA").
+- Asegurar que el FAQ visible coincide al 100 % con el JSON-LD FAQPage.
+- Añadir microcopy con keywords debajo del hero (un párrafo de 40-60 palabras).
+- Texto alt descriptivo en TODAS las imágenes (no solo "logo").
+
+### 9. Multi-idioma real (si quieres ampliar mercado)
+
+Las traducciones EN/FR/PT existen en `translations.ts` pero no son URLs separadas. Para que Google las indexe:
+
+- Rutas `/en`, `/fr`, `/pt` con su propio `<title>`, meta y `hreflang` cruzado.
+- Sitemap con `<xhtml:link rel="alternate" hreflang="...">` por URL.
+- Esto abre tráfico orgánico en 4 mercados en lugar de uno.
+
+### 10. Enlaces internos y arquitectura
+
+- Desde cada artículo del blog enlazar a la página de servicio relevante (anchor text con keyword).
+- Desde la home enlazar al blog y a las páginas de servicio.
+- Footer con enlaces a las nuevas páginas (refuerza arquitectura).
 
 ---
 
 ### Detalles técnicos de implementación
 
-Archivos a tocar:
-- `public/sitemap.xml` (nuevo)
-- `public/robots.txt` (editar)
-- `public/site.webmanifest` (nuevo, opcional)
-- `index.html` (meta extra, preconnect, preload, JSON-LD Organization/WebSite/Breadcrumb/Service)
-- `src/pages/Index.tsx` (jerarquía heading, `<section>` semánticas, FAQ visible, alt/aria)
-- `src/components/Footer.tsx` (enlaces internos)
-- `src/components/FloatingChatButton.tsx` y `ContactPopup.tsx` (aria-label)
+Archivos / cambios principales:
 
-### Pregunta antes de implementar
-¿Quieres que aplique **todo el paquete** o prefieres priorizar un subconjunto? Sugerencia de fases:
-- **Fase 1 (alto impacto, rápido):** sitemap.xml, robots.txt, JSON-LD Organization/WebSite, preconnect, alt/aria, FAQ visible.
-- **Fase 2:** webmanifest, Service JSON-LD por producto, optimización de imágenes y LCP.
-- **Fase 3:** verificación Search Console y datos de reviews reales.
+- `src/App.tsx`: nuevas rutas (`/blog`, `/blog/:slug`, `/chatbot-whatsapp`, `/agente-voz-ia`, `/ia-para-clinicas`, etc.).
+- `src/pages/Blog.tsx` y `src/pages/BlogPost.tsx`: listado y detalle. Contenido en MDX o JSON local.
+- `src/pages/services/*.tsx`: una página por servicio.
+- `src/components/SEO.tsx`: componente reutilizable que inyecta `<title>`, meta, canonical y JSON-LD por página (con `react-helmet-async`).
+- `public/sitemap.xml`: regenerar con todas las nuevas URLs (idealmente script automatizado).
+- `index.html`: defer del script GTM, favicons 192/512.
+- Assets locales en `src/assets/` para logo en WebP.
+
+---
+
+### Propuesta de fases
+
+- **Fase 3a (alto impacto, base):** SEO component con `react-helmet-async`, 3 páginas de servicio (`/chatbot-whatsapp`, `/agente-voz-ia`, `/automatizacion-ia-pymes`), sitemap actualizado, defer GTM, favicons reales.
+- **Fase 3b (contenido):** Estructura de blog + 3 artículos iniciales long-tail.
+- **Fase 3c (mercados):** Rutas multi-idioma `/en`, `/fr`, `/pt` con hreflang.
+- **Fase 3d (autoridad — usuario):** Search Console, Business Profile, reseñas reales, backlinks.
+
+---
+
+### Preguntas antes de empezar
+
+1. ¿Empezamos por **3a** (páginas por servicio + base SEO técnica)? Es lo que más rápido mueve resultados sin requerir escribir mucho contenido. SII empezamos con eso, las paginas de servicio y la base SEO tecnina como  el punto 8 
+  ¿Tienes contenido / textos para las páginas de servicio o los redacto yo con foco SEO?  
+  redactalo tu con Foco SEO
+2. ¿Quieres habilitar el blog ya o lo dejamos para Fase 3b?  vamos a dejarlo con la fase 3b
+3. ¿Multi-idioma con URLs separadas o lo dejamos solo en español por ahora? Español de momento  
