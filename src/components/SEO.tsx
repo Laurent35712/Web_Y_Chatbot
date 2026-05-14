@@ -10,8 +10,7 @@ interface SEOProps {
   noIndex?: boolean;
 }
 
-const DEFAULT_OG_IMAGE =
-  "https://i.postimg.cc/P5BcVNmX/6df9d9b1-c377-43f2-8f8d-bc7b5a02f799-Photoroom.png";
+const DEFAULT_OG_IMAGE = "https://www.chillai.digital/favicon-512.png";
 
 const SEO = ({
   title,
