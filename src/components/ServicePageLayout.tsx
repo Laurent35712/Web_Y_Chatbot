@@ -125,6 +125,17 @@ const ServicePageLayout = ({ content }: { content: ServiceContent }) => {
         </nav>
       </header>
 
+      {/* Breadcrumbs */}
+      <nav aria-label="Migas de pan" className="max-w-6xl mx-auto px-6 pt-4 text-sm">
+        <ol className="flex flex-wrap items-center gap-2 text-muted-foreground">
+          <li><Link to="/" className="hover:text-brand-gold transition-colors">Inicio</Link></li>
+          <li aria-hidden="true">›</li>
+          <li><Link to="/#services" className="hover:text-brand-gold transition-colors">Servicios</Link></li>
+          <li aria-hidden="true">›</li>
+          <li className="text-brand-navy font-medium" aria-current="page">{content.seo.serviceName}</li>
+        </ol>
+      </nav>
+
       {/* Hero */}
       <section className="relative pt-16 pb-20 bg-gradient-to-br from-[#051C3E] via-[#08244A] to-[#0A2B5A] text-white overflow-hidden">
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
