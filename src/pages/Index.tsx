@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef } from "react";
-import { Menu, MessageCircle, Phone, Rocket } from "lucide-react";
+import { Menu, MessageCircle, Phone, Rocket, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import translations from "@/lib/translations";
 import ContactPopup from "@/components/ContactPopup";
 import FloatingChatButton from "@/components/FloatingChatButton";
 import ChatPopup from "@/components/ChatPopup";
 import Footer from "@/components/Footer";
+import chillAiLogo from "@/assets/chillai-logo.webp";
 import {
   Accordion,
   AccordionContent,
@@ -17,6 +18,7 @@ const WELCOME_MESSAGE = "¡Hola! 👋 Soy tu asistente de IA. ¿En qué puedo ay
 
 const Index = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isServicesSubmenuOpen, setIsServicesSubmenuOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [messages, setMessages] = useState<Array<{
     text: string;
@@ -206,22 +208,32 @@ const Index = () => {
 
         {isMenuOpen && (
           <ul className="absolute top-full left-0 right-0 bg-background shadow-lg py-4 text-center">
-            {[
-              { id: "home", label: "Inicio" },
-              { id: "services", label: "Servicios" },
-              { id: "specialized", label: "Especializados" },
-              { id: "contact", label: "Contacto" },
-            ].map((tab) => (
-              <li key={tab.id}>
-                <a
-                  href={`#${tab.id}`}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block py-3 hover:text-brand-gold transition-colors font-medium border-b border-border/50"
-                >
-                  {tab.label}
-                </a>
-              </li>
-            ))}
+            <li>
+              <a href="#home" onClick={() => setIsMenuOpen(false)} className="block py-3 hover:text-brand-gold transition-colors font-medium border-b border-border/50">Inicio</a>
+            </li>
+            <li>
+              <button
+                onClick={() => setIsServicesSubmenuOpen((v) => !v)}
+                aria-expanded={isServicesSubmenuOpen}
+                className="w-full py-3 hover:text-brand-gold transition-colors font-medium border-b border-border/50 inline-flex items-center justify-center gap-1"
+              >
+                Servicios <ChevronDown className={`w-4 h-4 transition-transform ${isServicesSubmenuOpen ? "rotate-180" : ""}`} />
+              </button>
+              {isServicesSubmenuOpen && (
+                <ul className="bg-muted/40 py-2 text-sm">
+                  <li><a href="#services" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-brand-gold transition-colors">Todos los servicios</a></li>
+                  <li><Link to="/chatbot-whatsapp" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-brand-gold transition-colors">Chatbot WhatsApp</Link></li>
+                  <li><Link to="/agente-voz-ia" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-brand-gold transition-colors">Agente de voz IA</Link></li>
+                  <li><Link to="/automatizacion-ia-pymes" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-brand-gold transition-colors">Automatización para pymes</Link></li>
+                </ul>
+              )}
+            </li>
+            <li>
+              <a href="#specialized" onClick={() => setIsMenuOpen(false)} className="block py-3 hover:text-brand-gold transition-colors font-medium border-b border-border/50">Especializados</a>
+            </li>
+            <li>
+              <a href="#contact" onClick={() => setIsMenuOpen(false)} className="block py-3 hover:text-brand-gold transition-colors font-medium">Contacto</a>
+            </li>
           </ul>
         )}
       </header>
@@ -231,7 +243,7 @@ const Index = () => {
         <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div className="relative z-10 max-w-6xl mx-auto px-6 flex flex-col items-center justify-center text-center min-h-[80vh] gap-6">
           <img
-            src="https://i.postimg.cc/P5BcVNmX/6df9d9b1-c377-43f2-8f8d-bc7b5a02f799-Photoroom.png"
+            src={chillAiLogo}
             alt="Chill AI - Agencia de automatización con inteligencia artificial para empresas"
             className="h-72 animate-float shadow-2xl max-w-[90%] hover:scale-110 transition-transform duration-500"
             loading="eager"
