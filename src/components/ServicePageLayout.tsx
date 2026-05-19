@@ -203,15 +203,7 @@ const ServicePageLayout = ({ content }: { content: ServiceContent }) => {
       </section>
 
       <FloatingChatButton onClick={() => setChatOpen(true)} />
-      <ChatPopup
-        isOpen={chatOpen}
-        onClose={() => setChatOpen(false)}
-        messages={messages}
-        inputText={inputText}
-        setInputText={setInputText}
-        handleSend={handleSend}
-        chatBodyRef={chatBodyRef}
-      />
+      <ChatPopup isOpen={chatOpen} onClose={() => setChatOpen(false)} />
       <ContactPopup isOpen={contactOpen} onClose={() => setContactOpen(false)} />
       <Footer />
     </div>
