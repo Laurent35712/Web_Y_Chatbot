@@ -2,6 +2,7 @@ import { X } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 interface ContactPopupProps {
   isOpen: boolean;
@@ -31,23 +32,17 @@ const ContactPopup = ({ isOpen, onClose }: ContactPopupProps) => {
 
     try {
       const validatedData = contactSchema.parse(formData);
-      const webhookUrl = "https://chill-ai-n8n.qklnjy.easypanel.host/webhook/37ec4f9d-d9ba-42ec-845f-23f758f0fe09";
-
-      const requestBody = new URLSearchParams();
-      requestBody.append("nombre", validatedData.name);
-      requestBody.append("correo", validatedData.email);
-      requestBody.append("telefono", validatedData.phone || "");
-      requestBody.append("empresa", validatedData.company || "");
-      requestBody.append("mensaje", validatedData.message || "");
-      requestBody.append("timestamp", new Date().toISOString());
-      requestBody.append("idioma", "es");
-
-      await fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        mode: "no-cors",
-        body: requestBody.toString(),
+      const { error } = await supabase.functions.invoke("contact-proxy", {
+        body: {
+          name: validatedData.name,
+          email: validatedData.email,
+          phone: validatedData.phone || "",
+          company: validatedData.company || "",
+          message: validatedData.message || "",
+          language: "es",
+        },
       });
+      if (error) throw error;
 
       toast({ title: "¡Mensaje enviado! Te contactaremos pronto.", duration: 5000 });
       setFormData({ name: "", email: "", phone: "", company: "", message: "" });
