@@ -14,25 +14,13 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const WELCOME_MESSAGE = "¡Hola! 👋 Soy tu asistente de IA. ¿En qué puedo ayudarte con la automatización de tu negocio?";
-
 const Index = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesSubmenuOpen, setIsServicesSubmenuOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [messages, setMessages] = useState<Array<{
-    text: string;
-    sender: "user" | "bot";
-    time: Date;
-    meta?: { typing?: boolean };
-  }>>([
-    { text: WELCOME_MESSAGE, sender: "bot", time: new Date() },
-  ]);
-  const [inputText, setInputText] = useState("");
   const [isContactSectionOpen, setIsContactSectionOpen] = useState(false);
 
   const t = translations;
-  const chatBodyRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Particle animation
@@ -116,81 +104,6 @@ const Index = () => {
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
-
-  useEffect(() => {
-    if (chatBodyRef.current) {
-      chatBodyRef.current.scrollTop = chatBodyRef.current.scrollHeight;
-    }
-  }, [messages]);
-
-  const handleSend = async () => {
-    if (!inputText.trim()) return;
-
-    const userMsg = { text: inputText, sender: "user" as const, time: new Date() };
-    setMessages((prev) => [...prev, userMsg]);
-    setInputText("");
-
-    const typingMsg = {
-      text: "Chill AI está escribiendo...",
-      sender: "bot" as const,
-      time: new Date(),
-      meta: { typing: true },
-    };
-    setMessages((prev) => [...prev, typingMsg]);
-
-    const N8N_WEBHOOK =
-      import.meta.env.VITE_N8N_WEBHOOK ||
-      "https://chill-ai-n8n.qklnjy.easypanel.host/webhook/8f7ad0ec-3032-44df-a69f-b3a618159dd3";
-
-    const payload = {
-      text: userMsg.text,
-      userId: `web_${Date.now()}`,
-      language: "es",
-      metadata: {},
-    };
-
-    try {
-      const res = await fetch(N8N_WEBHOOK, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) throw new Error(`n8n HTTP ${res.status}`);
-
-      let data;
-      const contentType = res.headers.get("content-type") || "";
-      if (contentType.includes("application/json")) {
-        data = await res.json();
-      } else {
-        const text = await res.text();
-        try { data = JSON.parse(text); } catch { data = text; }
-      }
-
-      let replyText = "Lo siento, no hay respuesta.";
-      if (!data) replyText = "Sin respuesta del servidor.";
-      else if (typeof data === "string") replyText = data;
-      else if (data.reply) replyText = data.reply;
-      else if (Array.isArray(data.replies)) replyText = data.replies.join("\n");
-      else if (Array.isArray(data) && data[0] && data[0].json) {
-        const first = data[0].json;
-        if (first.reply) replyText = first.reply;
-        else replyText = JSON.stringify(first);
-      } else if (data.message) replyText = data.message;
-      else replyText = JSON.stringify(data);
-
-      setMessages((prev) => {
-        const withoutTyping = prev.filter((m) => !(m.meta && m.meta.typing));
-        return [...withoutTyping, { text: replyText, sender: "bot" as const, time: new Date() }];
-      });
-    } catch (error) {
-      console.error("Error calling n8n:", error);
-      setMessages((prev) => {
-        const withoutTyping = prev.filter((m) => !(m.meta && m.meta.typing));
-        return [...withoutTyping, { text: "Error al conectar con el servidor.", sender: "bot" as const, time: new Date() }];
-      });
-    }
-  };
 
   return (
     <div className="min-h-screen bg-background text-foreground" role="main">
@@ -426,11 +339,7 @@ const Index = () => {
       <ChatPopup
         isOpen={isChatOpen}
         onClose={() => setIsChatOpen(false)}
-        messages={messages}
-        inputText={inputText}
-        setInputText={setInputText}
-        handleSend={handleSend}
-        chatBodyRef={chatBodyRef}
+        welcome="¡Hola! 👋 Soy tu asistente de IA. Antes de empezar, ¿me dices tu nombre y email?"
       />
 
       <ContactPopup isOpen={isContactSectionOpen} onClose={() => setIsContactSectionOpen(false)} />

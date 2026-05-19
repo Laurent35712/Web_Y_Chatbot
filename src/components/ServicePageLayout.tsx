@@ -12,7 +12,6 @@ import Footer from "@/components/Footer";
 import FloatingChatButton from "@/components/FloatingChatButton";
 import ChatPopup from "@/components/ChatPopup";
 import SEO from "@/components/SEO";
-import { useRef } from "react";
 
 export interface ServiceContent {
   seo: {
@@ -35,36 +34,9 @@ export interface ServiceContent {
   faq: { question: string; answer: string }[];
 }
 
-const WELCOME = "¡Hola! 👋 Soy tu asistente de IA. ¿En qué puedo ayudarte?";
-
 const ServicePageLayout = ({ content }: { content: ServiceContent }) => {
   const [contactOpen, setContactOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
-  const [messages, setMessages] = useState<Array<{ text: string; sender: "user" | "bot"; time: Date; meta?: { typing?: boolean } }>>([
-    { text: WELCOME, sender: "bot", time: new Date() },
-  ]);
-  const [inputText, setInputText] = useState("");
-  const chatBodyRef = useRef<HTMLDivElement>(null);
-
-  const handleSend = async () => {
-    if (!inputText.trim()) return;
-    const userMsg = { text: inputText, sender: "user" as const, time: new Date() };
-    setMessages((p) => [...p, userMsg]);
-    setInputText("");
-    const N8N = "https://chill-ai-n8n.qklnjy.easypanel.host/webhook/8f7ad0ec-3032-44df-a69f-b3a618159dd3";
-    try {
-      const res = await fetch(N8N, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: userMsg.text, userId: `web_${Date.now()}`, language: "es", metadata: {} }),
-      });
-      const data = await res.json().catch(() => ({}));
-      const reply = data?.reply || data?.message || "Sin respuesta del servidor.";
-      setMessages((p) => [...p, { text: reply, sender: "bot", time: new Date() }]);
-    } catch {
-      setMessages((p) => [...p, { text: "Error al conectar.", sender: "bot", time: new Date() }]);
-    }
-  };
 
   const jsonLd = [
     {
