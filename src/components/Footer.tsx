@@ -41,15 +41,15 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold mb-3">Legal</h3>
             <div className="space-y-2 text-sm">
-              <a href="/privacidad.html" target="_blank" rel="noopener noreferrer" className="block hover:text-[#FFD700] hover:translate-x-1 transition-all duration-200">
+              <Link to="/privacidad" className="block hover:text-[#FFD700] hover:translate-x-1 transition-all duration-200">
                 Política de Privacidad
-              </a>
-              <a href="/aviso-legal.html" target="_blank" rel="noopener noreferrer" className="block hover:text-[#FFD700] hover:translate-x-1 transition-all duration-200">
+              </Link>
+              <Link to="/aviso-legal" className="block hover:text-[#FFD700] hover:translate-x-1 transition-all duration-200">
                 Aviso Legal
-              </a>
-              <a href="/cookies.html" target="_blank" rel="noopener noreferrer" className="block hover:text-[#FFD700] hover:translate-x-1 transition-all duration-200">
+              </Link>
+              <Link to="/cookies" className="block hover:text-[#FFD700] hover:translate-x-1 transition-all duration-200">
                 Política de Cookies
-              </a>
+              </Link>
             </div>
           </div>
         </div>
